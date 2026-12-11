@@ -1,9 +1,8 @@
 # Journal d'utilisation de l'IA (prompt log) - L'Évasion du Donjon
 
-Binôme : Prénom NOM (A) - Prénom NOM (B)
-Outil(s) d'IA utilisé(s) : (ex. Copilot, Claude, ChatGPT... dans VS Code ou dans le navigateur)
-**AGENTS.md donné à l'IA (OBLIGATOIRE)** : comment ? (ex. lu automatiquement par Copilot / copié en CLAUDE.md /
-collé au début de chaque conversation ChatGPT)
+Binôme : Romain FLEURIEL(A) - Colette GBETOKPE(B)
+Outil(s) d'IA utilisé(s) : Copilot
+**AGENTS.md donné à l'IA (OBLIGATOIRE)** : comment ? lu automatiquement par copilote
 
 > Une entrée par échange **significatif** avec l'IA, écrite **au fil de l'eau** et committée avec le code
 > concerné. Le plus important : ce que vous avez **gardé**, **rejeté**, **vérifié** et **appris**.
