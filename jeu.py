@@ -22,7 +22,12 @@ def combat(heros: Personnage, monstre: Personnage) -> bool:
         heros.subir_degats(monstre.attaquer())
         if isinstance(heros, Guerrier):
             print(f"{monstre.nom} inflige {monstre.attaquer()} dégâts - {heros.get_armure()} bloqués par l'armure = {monstre.attaquer() - heros.get_armure()} PV perdus -> {heros.nom} ({heros.pv}/{heros.pv_max} PV)")
-        
+        if not heros.est_vivant():
+            print(f"{heros.nom} est mort !")
+            return False    
+        if not monstre.est_vivant():
+            print(f"{monstre.nom} est mort !")
+            return True
 
 
 
