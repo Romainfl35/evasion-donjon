@@ -17,11 +17,11 @@ class Archer(Personnage):
     def attaquer(self) -> int:
         if self._fleches == 0:
             return 2
-
-        self._fleches = self._fleches - 1
-        if random.random() < self._dexterite:
-            return 10
-        return 0
+        
+        else:
+            self._fleches = self._fleches - 1
+            if random.random() < self._dexterite:
+                return 10
 
     def __str__(self) -> str:
         # Exemple : "Robin (40/40 PV) [15 flèches]"  ->  super().__str__() donne déjà le début !

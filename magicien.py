@@ -5,8 +5,7 @@ class Magicien(Personnage):
     """Lance une boule de feu (12 dégâts, coûte 5 de mana). Sans assez de mana : coup de bâton (2 dégâts)."""
 
     def __init__(self, nom: str, pv: int, mana_max: int) -> None:
-        self.nom = nom
-        self.pv = pv
+        super().__init__(nom, pv)
         self.mana_max = mana_max
         self.mana = self.mana_max
         
