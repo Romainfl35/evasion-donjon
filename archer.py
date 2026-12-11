@@ -8,7 +8,12 @@ class Archer(Personnage):
 
     def __init__(self, nom: str, pv: int, dexterite: float, fleches: int) -> None:
         super().__init__(nom, pv)
-        self._dexterite: float = dexterite
+        if dexterite < 0:
+            self._dexterite = 0.0
+        elif dexterite > 1:
+            self._dexterite = 1.0
+        else:
+            self._dexterite = dexterite
         self._fleches: int = fleches  
 
     def get_fleches(self) -> int:
@@ -17,7 +22,6 @@ class Archer(Personnage):
     def attaquer(self) -> int:
         if self._fleches == 0:
             return 2
-        
         else:
             self._fleches = self._fleches - 1
             if random.random() < self._dexterite:
