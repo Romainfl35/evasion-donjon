@@ -9,7 +9,7 @@ class Archer(Personnage):
     def __init__(self, nom: str, pv: int, dexterite: float, fleches: int) -> None:
         super().__init__(nom, pv)
         self._dexterite: float = dexterite
-        self._fleches: int = fleches
+        self._fleches: int = fleches  
 
     def get_fleches(self) -> int:
         return self._fleches
