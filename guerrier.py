@@ -13,14 +13,15 @@ class Guerrier(Personnage):
         return self._force
 
     def get_armure(self) -> int:
-        # À COMPLÉTER
-        pass
+        return self._armure
+        
 
     def attaquer(self) -> int:
-        # À COMPLÉTER : le guerrier inflige autant de dégâts que sa force
-        pass
+        return self._force
 
     def subir_degats(self, degats: int) -> None:
-        # À COMPLÉTER : l'armure réduit les dégâts de self._armure (jamais de dégâts négatifs !),
-        # puis on appelle la méthode du parent : super().subir_degats(...)
-        pass
+        degats_reduits = degats - self._armure
+        if degats_reduits < 0:
+            degats_reduits = 0
+        super().subir_degats(degats_reduits)
+        

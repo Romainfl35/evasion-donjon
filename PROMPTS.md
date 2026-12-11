@@ -34,7 +34,12 @@ Outil(s) d'IA utilisé(s) : Copilot
 ## Bilan du jalon 1 (fin du TD13-14)
 
 - Ce que l'IA nous a fait gagner :
+la description de Guerrier dit qu'il frappe autant que sa force: avec une force de 6,attaquer() renvoie donc 6.il n'y a pas de if puisque l'attaque ne dépend d'aucune condition/ quand j'ai demandé à l'IA d'utiliser des if pour que je comprenne mieux ce qu'il fait.
+
+Dans archer, au niveau de attaquer(), s'il n'a plus de flèche, l'archer donne un coup de dague qui inflige 2 dégâts. Sinon, il dépense une flèche random.random() tire une valeur au hasard: si elle est inférieure à sa dextérité, le tir touche et inflige 10 dégâts;sinon , il rate et inflige 0.
+
 - Ce qu'elle a mal fait / ce qu'on a dû corriger :
+
 
 ## Bilan du jalon 2 (fin du TD15-16)
 
