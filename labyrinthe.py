@@ -68,3 +68,11 @@ class Labyrinthe:
         """Les cases voisines (nord, sud, ouest, est) qui ne sont pas des murs."""
         # À COMPLÉTER au jalon 2
         pass
+
+
+with open("niveaux/niveau1.txt", encoding="utf-8") as fichier:
+    for ligne in fichier:
+        liste_car = list(ligne.rstrip("\n")) # chaque ligne devient une liste de caractères
+        print(liste_car)
+
+print(Fore.RED + "G" + Style.RESET_ALL) # G en rouge, puis retour à la normale

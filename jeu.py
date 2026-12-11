@@ -15,7 +15,8 @@ def combat(heros: Personnage, monstre: Personnage) -> bool:
         Gobelin inflige 3 dégâts - 2 bloqués par l'armure = 1 PV perdus -> Conan (39/40 PV)
     (isinstance(heros, Guerrier) dit si le héros est un Guerrier ; get_armure() donne son armure)."""
     print(f"*** {heros} affronte {monstre} ! ***")
-    # À COMPLÉTER
+    while(heros.est_vivant()):
+        monstre.subir_degats(heros.attaquer())
     pass
 
 
