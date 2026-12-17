@@ -38,7 +38,8 @@ def entrer_case(heros: Personnage, labyrinthe: Labyrinthe, position: tuple[int, 
     - monstre (symbole dans BESTIAIRE => créer le montre) : combat ; s'il gagne, la case est vidée et il entre ;
     - potion : il la boit, la case est vidée, il entre ;
     - sinon (couloir, sortie) : il entre."""
+    '''if labyrinthe
     l, c = position
     case = labyrinthe.get_case(l, c)
-    # À COMPLÉTER
+    # À COMPLÉTER'''
     pass

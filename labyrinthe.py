@@ -35,32 +35,44 @@ class Labyrinthe:
         self._depart: tuple[int, int] = (0, 0)
         # À COMPLÉTER : chercher la case DEPART ("H") dans la grille, mémoriser sa position
         # dans self._depart, et la remplacer par un couloir (VIDE)
+        for i in range(len(self._grille)):
+            for j in range(len(self._grille[i])):
+                if self._grille[i][j] == DEPART:
+                    self._depart = (i, j)
+                    self._grille[i][j] = "."
 
     def get_depart(self) -> tuple[int, int]:
         return self._depart
 
     def get_case(self, l: int, c: int) -> str:
-        """Le contenu de la case (l, c). En dehors de la grille : on fait comme si c'était un mur."""
-        # À COMPLÉTER
-        pass
+        if l >= len(self._grille) or l < 0 or c < 0 or c >= len(self._grille[0]) or l < 0 or c < 0:
+            return "#"
+        else :
+            return self._grille[l][c]
 
     def vider_case(self, l: int, c: int) -> None:
-        """La case devient un couloir (monstre vaincu, potion bue)."""
-        # À COMPLÉTER
-        pass
+        if self.get_case(l, c) != "#":
+            self._grille[l][c] = "."
 
     def decrire(self, position: tuple[int, int]) -> None:
         """Vue du héros, qui ne voit que immédiatement autour de sa case. Exemple d'affichage :
         Les passages possibles sont : nord, sud."""
-        # À COMPLÉTER : pour chaque touche de DIRECTIONS, regarder si la case voisine est un mur
-        pass
+        directions_possibles = []
+        if self.get_case(position[0]-1, position[1]) != "#":
+            directions_possibles.append("nord")
+        if self.get_case(position[0]+1, position[1]) != "#":
+            directions_possibles.append("sud")
+        if self.get_case(position[0], position[1]-1) != "#":
+            directions_possibles.append("ouest")
+        if self.get_case(position[0], position[1]+1) != "#":
+            directions_possibles.append("est")
 
     def afficher(self, position_heros: tuple[int, int]) -> None:
         """Vue du héros, en mode lumière : affichage de toute la carte, en couleur (héros @ en vert, monstres en rouge...)."""
         # À COMPLÉTER. Exemple d'utilisation de colorama :
         #     print(Fore.RED + "G" + Style.RESET_ALL)       # G en rouge, puis retour à la normale
         # Astuce : construire chaque ligne dans une chaîne de caractères (str), puis l'afficher avec print.
-        pass
+        
 
     # ---------------- Jalon 2 ----------------
 
