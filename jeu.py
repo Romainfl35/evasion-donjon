@@ -19,9 +19,10 @@ def combat(heros: Personnage, monstre: Personnage) -> bool:
         print(f"{heros.nom} attaque")
         monstre.subir_degats(heros.attaquer())
         print(f"{monstre.nom} attaque")
-        heros.subir_degats(monstre.attaquer())
         if isinstance(heros, Guerrier):
             print(f"{monstre.nom} inflige {monstre.attaquer()} dégâts - {heros.get_armure()} bloqués par l'armure = {monstre.attaquer() - heros.get_armure()} PV perdus -> {heros.nom} ({heros.pv}/{heros.pv_max} PV)")
+            heros.subir_degats(monstre.attaquer()-heros.get_armure())
+        heros.subir_degats(monstre.attaquer())
         if not heros.est_vivant():
             print(f"{heros.nom} est mort !")
             return False    
@@ -38,8 +39,20 @@ def entrer_case(heros: Personnage, labyrinthe: Labyrinthe, position: tuple[int, 
     - monstre (symbole dans BESTIAIRE => créer le montre) : combat ; s'il gagne, la case est vidée et il entre ;
     - potion : il la boit, la case est vidée, il entre ;
     - sinon (couloir, sortie) : il entre."""
-    '''if labyrinthe
-    l, c = position
-    case = labyrinthe.get_case(l, c)
-    # À COMPLÉTER'''
-    pass
+    case = labyrinthe.get_case(position[0], position[1])
+    if case == "#":
+        print("Aïe, un mur !")
+        return False
+    elif case == "G" or case == "K" or case == "D":
+        monstre = creer_monstre(case)
+        if combat(heros, monstre):
+            labyrinthe.vider_case(position[0], position[1])
+            return True
+        else:
+            return False
+    elif case == POTION:
+        heros.boire_potion()
+        labyrinthe.vider_case(position[0], position[1])
+        return True
+    else:
+        return True
