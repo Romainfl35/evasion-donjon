@@ -63,8 +63,18 @@ class Agent:
         """Joue le chemin pour de vrai, case par case, avec entrer_case() (les mêmes règles que le joueur),
         en affichant toute la carte à chaque pas (time.sleep(pause) pour avoir le temps de voir).
         S'arrête si le héros meurt ou atteint la sortie."""
-        # À COMPLÉTER
-        pass
+        for position in chemin:
+            if not self._heros.est_vivant():
+                print("GAME OVER.")
+                return
+            elif self._labyrinthe.get_case(position[0], position[1]) == SORTIE:
+                print("VICTOIRE !")
+                return
+            else:
+                self._labyrinthe.afficher(position)
+                print(self._heros)
+                time.sleep(pause)
+                entrer_case(self._heros, self._labyrinthe, position)
 
     # ---------------- Étape 6 : le chemin sûr ----------------
 
@@ -83,5 +93,13 @@ class Agent:
         """PV restants à la sortie si on suit ce chemin « au pire » :
         un monstre enlève ses pertes au pire, une potion rend 15 PV (sans dépasser le maximum).
         Retourne 0 si le guerrier meurt en route."""
-        # À COMPLÉTER
-        pass
+        pv = self._heros.get_pv()
+        for position in chemin:
+            case = self._labyrinthe.get_case(position[0], position[1])
+            if case == "G" or case == "K" or case == "D":
+                pv -= self.pertes_au_pire(case)
+            elif case == POTION:
+                pv = min(pv + 15, self._heros.get_pv_max())
+            if pv <= 0:
+                pv = 0
+        return pv
