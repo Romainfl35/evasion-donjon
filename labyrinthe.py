@@ -73,7 +73,7 @@ class Labyrinthe:
         #     print(Fore.RED + "G" + Style.RESET_ALL)       # G en rouge, puis retour à la normale
         # Astuce : construire chaque ligne dans une chaîne de caractères (str), puis l'afficher avec print.
         for i in range(len(self._grille)):
-            for j in range(len(self._grille)):
+            for j in range(len(self._grille[i])):
                 if (i, j) == position_heros:
                     print(Fore.GREEN + "@" + Style.RESET_ALL, end="")
                 elif self._grille[i][j] == "G" or self._grille[i][j] == "K" or self._grille[i][j] == "D":

@@ -10,17 +10,17 @@ Outil(s) d'IA utilisé(s) : Copilot
 
 ---
 
-## Entrée 1 - AAAA-MM-JJ - Titre court (auteur : A ou B)
+## Entrée 1 - 2026-12-18 - Aide fin jalon 1 Auteur A
 
-- **Objectif** : ce que je voulais obtenir
+- **Objectif** : Comprendre pourquoi il y a une erreur lors des combats
 - **Prompt** (copier le prompt exact) :
   ```
-  ...
+  il y a une erreur lors du lancement de la partie (mode 1 ou 2) lorsque le héros rencontre un monstre de nombruex message d'erreur apparaisse. Le problème vient probablemenbt de la fonction combat, explique moi le problème sans modifier le code, juste avec le chat
   ```
-- **Résultat** : ce que l'IA a produit (résumé, fichiers modifiés)
-- **Gardé / rejeté** : ce que j'ai accepté, ce que j'ai refusé, et pourquoi
-- **Vérifié** : comment j'ai vérifié (assert, partie jouée, débogueur...)
-- **Appris** : ce que j'ai compris grâce à cet échange
+- **Résultat** : Erreur identifié et clairement expliqué
+- **Gardé / rejeté** : j'ai accepté ses résultats et appliqué ses indication
+- **Vérifié** : main à été lancer et est déboguer
+- **Appris** : ne pas oublier les _ devant les attribut comme pour heros._nom l'erreur venait de là dans la fonction combat
 
 ---
 

@@ -14,20 +14,19 @@ def combat(heros: Personnage, monstre: Personnage) -> bool:
     Pour un Guerrier, affichez le calcul de l'armure, par exemple :
         Gobelin inflige 3 dégâts - 2 bloqués par l'armure = 1 PV perdus -> Conan (39/40 PV)
     (isinstance(heros, Guerrier) dit si le héros est un Guerrier ; get_armure() donne son armure)."""
-    print(f"*** {heros} affronte {monstre} ! ***")
+    print(f"*** {heros._nom} affronte {monstre ._nom} ! ***")
     while(heros.est_vivant() and monstre.est_vivant()):
-        print(f"{heros.nom} attaque")
+        print(f"{heros._nom} attaque")
         monstre.subir_degats(heros.attaquer())
-        print(f"{monstre.nom} attaque")
+        print(f"{monstre._nom} attaque")
         if isinstance(heros, Guerrier):
-            print(f"{monstre.nom} inflige {monstre.attaquer()} dégâts - {heros.get_armure()} bloqués par l'armure = {monstre.attaquer() - heros.get_armure()} PV perdus -> {heros.nom} ({heros.pv}/{heros.pv_max} PV)")
-            heros.subir_degats(monstre.attaquer()-heros.get_armure())
+            print(f"{monstre._nom} inflige {monstre.attaquer()} dégâts - {heros.get_armure()} bloqués par l'armure = {monstre.attaquer() - heros.get_armure()} PV perdus -> {heros._nom} ({heros._pv}/{heros._pv_max} PV)")
         heros.subir_degats(monstre.attaquer())
         if not heros.est_vivant():
-            print(f"{heros.nom} est mort !")
+            print(f"{heros._nom} est mort !")
             return False    
         if not monstre.est_vivant():
-            print(f"{monstre.nom} est mort !")
+            print(f"{monstre._nom} est mort !")
             return True
 
 
