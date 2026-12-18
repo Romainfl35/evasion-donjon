@@ -76,5 +76,13 @@ class Agent:
         """PV restants à la sortie si on suit ce chemin « au pire » :
         un monstre enlève ses pertes au pire, une potion rend 15 PV (sans dépasser le maximum).
         Retourne 0 si le guerrier meurt en route."""
-        # À COMPLÉTER
-        pass
+        pv = self._heros.get_pv()
+        for position in chemin:
+            case = self._labyrinthe.get_case(position[0], position[1])
+            if case == "G" or case == "K" or case == "D":
+                pv -= self.pertes_au_pire(case)
+            elif case == POTION:
+                pv = min(pv + 15, self._heros.get_pv_max())
+            if pv <= 0:
+                pv = 0
+        return pv
