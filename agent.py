@@ -49,8 +49,15 @@ class Agent:
     def plus_court_chemin(self) -> list[tuple[int, int]]:
         """Construit l'arbre, cherche le nœud de la sortie, puis remonte de parent en parent
         jusqu'à la racine. Retourne la liste des positions, du départ à la sortie ([] si pas de chemin)."""
-        # À COMPLÉTER
-        return []
+        noeud = self.chercher_sortie(self.construire_arbre())
+        if noeud is None:
+            return []
+
+        chemin: list[tuple[int, int]] = []
+        while noeud is not None:
+            chemin.insert(0, noeud.get_position())
+            noeud = noeud.get_parent()
+        return chemin
 
     def suivre(self, chemin: list[tuple[int, int]], pause: float = 0.2) -> None:
         """Joue le chemin pour de vrai, case par case, avec entrer_case() (les mêmes règles que le joueur),
