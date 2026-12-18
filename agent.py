@@ -21,7 +21,15 @@ class Agent:
         racine = Noeud(self._labyrinthe.get_depart())
         deja_dans_arbre: list[tuple[int, int]] = [racine.get_position()]
         file: list[Noeud] = [racine]          # la file du TD9-10 : enfiler = append, défiler = pop(0)
-        # À COMPLÉTER
+        while len(file) > 0:
+            noeud = file.pop(0)                # défiler
+            position = noeud.get_position()
+            for voisin in self._labyrinthe.voisins(position):
+                if voisin not in deja_dans_arbre:
+                    deja_dans_arbre.append(voisin)
+                    enfant = Noeud(voisin, noeud)
+                    noeud.ajouter_enfant(enfant)
+                    file.append(enfant)        # enfiler
         return racine
 
     def chercher_sortie(self, racine: Noeud) -> Noeud | None:
@@ -59,9 +67,11 @@ class Agent:
         donc le monstre riposte (tours - 1) fois, de (degats_max - armure) à chaque fois (jamais négatif).
         Exemple : contre un Dragon -> 35."""
         monstre = creer_monstre(symbole)
-        # À COMPLÉTER
-        pass
-
+        nombre_de_tours = math.ceil(monstre.get_pv() / self._heros.get_force())
+        degats_par_tour = monstre.get_degats_max() - self._heros.get_armure()
+        perte_au_pire = (nombre_de_tours -1) * degats_par_tour
+        return perte_au_pire
+        
     def pv_au_pire(self, chemin: list[tuple[int, int]]) -> int:
         """PV restants à la sortie si on suit ce chemin « au pire » :
         un monstre enlève ses pertes au pire, une potion rend 15 PV (sans dépasser le maximum).
