@@ -15,18 +15,24 @@ class Noeud:
         return self._position
 
     def get_parent(self) -> "Noeud | None":
-        # À COMPLÉTER
-        pass
+        return self._parent
+        
 
     def get_enfants(self) -> list["Noeud"]:
-        # À COMPLÉTER
-        pass
+        return self._enfants
+    
+        
 
     def ajouter_enfant(self, enfant: "Noeud") -> None:
-        # À COMPLÉTER
-        pass
+        self._enfants.append(enfant)
+        
 
     def profondeur(self) -> int:
         """Nombre de pas depuis la racine : 0 pour la racine, sinon 1 + la profondeur du parent (récursif !)."""
-        # À COMPLÉTER
-        pass
+        if self._parent is None:
+            return 0
+        else:
+            return 1 + self._parent.profondeur()
+            
+        
+        
