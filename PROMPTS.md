@@ -20,8 +20,19 @@ Outil(s) d'IA utilisé(s) : Copilot
 - **Résultat** : Erreur identifié et clairement expliqué
 - **Gardé / rejeté** : j'ai accepté ses résultats et appliqué ses indication
 - **Vérifié** : main à été lancer et est déboguer
-- **Appris** : ne pas oublier les _ devant les attribut comme pour heros._nom l'erreur venait de là dans la fonction combat
+- **Appris** : ne pas oublier les _ devant les attribut comme pour heros._nom l'erreur venait de là dans la fonction
 
+Aide fin jalon 2 Auteur A
+
+- **Objectif** : Comprendre pourquoi il y a une erreur lors du chemin le plus sur
+- **Prompt** (copier le prompt exact) :
+  ```
+  il y a une erreur lors du lancement de la partie en mode 4 un message d'erreru apparait, explique moi le problème sans modifier le code, juste avec le chat
+  ```
+- **Résultat** : Erreur identifié et clairement expliqué
+- **Gardé / rejeté** : j'ai accepté ses résultats et appliqué ses indication
+- **Vérifié** : main à été lancer et est déboguer
+- **Appris** : le héros mourrait lors de la recherche d'un chemin sur et donc la fonction suivre chemin ne pouvait pas correctement se lancer
 ---
 
 ## Entrée 2 - AAAA-MM-JJ - Codé sans IA : ...

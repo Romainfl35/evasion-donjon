@@ -11,7 +11,7 @@ class Noeud:
         self._parent: Noeud | None = parent
         self._enfants: list[Noeud] = []
 
-    def get_position(self) -> tuple[int, int]:
+    def get_position(self) -> tuple[int, int] :
         return self._position
 
     def get_parent(self) -> "Noeud | None":

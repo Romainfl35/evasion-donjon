@@ -5,7 +5,7 @@ from archer import Archer
 from magicien import Magicien
 from labyrinthe import Labyrinthe, DIRECTIONS, SORTIE
 from jeu import entrer_case
-# from agent import Agent          # jalon 2 : enlever le # au début de cette ligne
+from agent import Agent            # jalon 2 : enlever le # au début de cette ligne
 
 
 def choisir(question: str, reponses: list[str]) -> str:
@@ -79,9 +79,17 @@ def main() -> None:
     if mode in ("1", "2"):
         jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
     elif mode == "3":
-        print("Jalon 2 : à compléter !")
+        heros = choisir_heros()
+        agent = Agent(heros, labyrinthe)
+        chemin = agent.plus_court_chemin()
+        agent.suivre(chemin)
     elif mode == "4":
-        print("Jalon 2 : à compléter !")
+        heros = choisir_heros()
+        agent = Agent(heros, labyrinthe)
+        chemin = agent.plus_court_chemin()
+        chemin = agent.chemin_sur(chemin)
+        agent.suivre(chemin)
+        
        
 
 if __name__ == "__main__":

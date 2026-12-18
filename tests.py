@@ -30,6 +30,7 @@ if merlin.get_mana() != 12:
 # ...
 
 
+
 # Jalon 2 : enlever les # devant les lignes suivantes
 # print("Jalon 2")
 # from labyrinthe import Labyrinthe

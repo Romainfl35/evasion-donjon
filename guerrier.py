@@ -15,7 +15,6 @@ class Guerrier(Personnage):
     def get_armure(self) -> int:
         return self._armure
         
-
     def attaquer(self) -> int:
         return self._force
 

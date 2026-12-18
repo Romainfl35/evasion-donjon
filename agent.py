@@ -46,18 +46,29 @@ class Agent:
                 file.append(enfant)
         return None
 
-    def plus_court_chemin(self) -> list[tuple[int, int]]:
+    def plus_court_chemin(self, a_eviter: list[tuple[int, int]] = [[-1, -1]]) -> list[tuple[int, int]]:
         """Construit l'arbre, cherche le nœud de la sortie, puis remonte de parent en parent
         jusqu'à la racine. Retourne la liste des positions, du départ à la sortie ([] si pas de chemin)."""
         noeud = self.chercher_sortie(self.construire_arbre())
         if noeud is None:
             return []
-
         chemin: list[tuple[int, int]] = []
-        while noeud is not None:
+        while (noeud is not None) and (noeud.get_position() not in a_eviter):
             chemin.insert(0, noeud.get_position())
             noeud = noeud.get_parent()
         return chemin
+
+
+    def chemin_sur(self, chemin: list[tuple[int, int]]) -> None:
+        for position in chemin:
+            if not self._heros.est_vivant():
+                self._heros._pv = self._heros.get_pv_max()
+                chemin = self.plus_court_chemin(a_eviter=[chemin])
+            elif self._labyrinthe.get_case(position[0], position[1]) == SORTIE:
+                return chemin
+            else:
+                entrer_case(self._heros, self._labyrinthe, position)
+
 
     def suivre(self, chemin: list[tuple[int, int]], pause: float = 0.2) -> None:
         """Joue le chemin pour de vrai, case par case, avec entrer_case() (les mêmes règles que le joueur),
